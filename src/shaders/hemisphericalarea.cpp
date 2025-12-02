@@ -128,12 +128,13 @@ Vector3D HemisphericalArea::computeColor(const Ray& r, const std::vector<Shape*>
     return bgColor;
 }
 
-Vector3D HemisphericalArea::computeSSS(const Vector3D& point, const Vector3D& wo, const Vector3D& y, const Vector3D& normal, const Vector3D& wj, const std::vector<Shape*>& objList, const LightSource& light, const Material* material) const
+Vector3D HemisphericalArea::computeSSS(const Vector3D& point, const Vector3D& wo, const Vector3D& y, const Vector3D& normal,
+    const Vector3D& wj, const std::vector<Shape*>& objList, const LightSource& light, const Material* material) const
 {
     //Coefficient
     Vector3D absorcoeff = Vector3D(0.013f, 0.07f, 0.145);
     Vector3D scattcoeff = Vector3D(1.09f, 1.59f, 1.79f);
-    Vector3D extincion = absorcoeff + scattcoeff;
+    Vector3D extinction = absorcoeff + scattcoeff;
     float phase = 1 / (4 * 3.14159265359);
     Vector3D SSS = Vector3D(0.0);
     Vector3D T = Vector3D(1.0);
@@ -150,12 +151,12 @@ Vector3D HemisphericalArea::computeSSS(const Vector3D& point, const Vector3D& wo
         for (int i = 0;i < 3;i++) {
             Vector3D Ls;
             float d = dist(rng);
-            Ls.x = backgroundColor.x * phase * exp(-extincion.x * d);
-            Ls.y = backgroundColor.y * phase * exp(-extincion.y * d);
-            Ls.z = backgroundColor.z * phase * exp(-extincion.z * d);
-            T.x = exp(-extincion.x * d);
-            T.y = exp(-extincion.y * d);
-            T.z = exp(-extincion.z * d);
+            Ls.x = backgroundColor.x * phase * exp(-extinction.x * d);
+            Ls.y = backgroundColor.y * phase * exp(-extinction.y * d);
+            Ls.z = backgroundColor.z * phase * exp(-extinction.z * d);
+            T.x = exp(-extinction.x * d);
+            T.y = exp(-extinction.y * d);
+            T.z = exp(-extinction.z * d);
             SSS += T * scattcoeff * Ls * d;
         }
         return SSS;
@@ -193,18 +194,18 @@ Vector3D HemisphericalArea::computeSSS(const Vector3D& point, const Vector3D& wo
         float distance2 = (lastpoint - pointinside).length();
         
         Vector3D Ls;
-        Ls.x = light.getIntensity().x * phase * exp(-extincion.x * distance2);
-        Ls.y = light.getIntensity().y * phase * exp(-extincion.y * distance2);
-        Ls.z = light.getIntensity().z * phase * exp(-extincion.z * distance2);
+        Ls.x = light.getIntensity().x * phase * exp(-extinction.x * distance2);
+        Ls.y = light.getIntensity().y * phase * exp(-extinction.y * distance2);
+        Ls.z = light.getIntensity().z * phase * exp(-extinction.z * distance2);
         SSS += T * scattcoeff * Ls * steplenght;
-        T.x = T.x * exp(-extincion.x * steplenght);
-        T.y = T.y * exp(-extincion.y * steplenght);
-        T.z = T.z * exp(-extincion.z * steplenght);
+        T.x = T.x * exp(-extinction.x * steplenght);
+        T.y = T.y * exp(-extinction.y * steplenght);
+        T.z = T.z * exp(-extinction.z * steplenght);
 
         tCurrent += steplenght;
     }
 
-    //Step 6: Calculate final color
+    //Step 7: Calculate final color
     SSS += backgroundColor * T;
 
     return SSS;

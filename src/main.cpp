@@ -252,24 +252,14 @@ int main()
     Camera* cam;
     Scene myScene;
     //Create Scene Geometry and Illumiantion
-    //buildSceneSphere(cam, film, myScene);                                                    //Task 2,3,4;
-    buildSceneCornellBox(cam, film, myScene);                                                  //Task 5
+    //buildSceneSphere(cam, film, myScene);
+    buildSceneCornellBox(cam, film, myScene);
 
     //---------------------------------------------------------------------------
 
-    //Paint Image ONLY TASK 1
-    //PaintImage(film);                                                                        //Task 1
-
-    // Launch some rays! TASK 2,3,...  
+    // Launch some rays!
     auto start = high_resolution_clock::now();
-    //raytrace(cam, shader, film, myScene.objectsList, myScene.LightSourceList);               //Task 2
-    //raytrace(cam, depthshader, film, myScene.objectsList, myScene.LightSourceList);          //Task 3
-    //raytrace(cam, normalshader, film, myScene.objectsList, myScene.LightSourceList);         //Task 4
-    //raytrace(cam, whitted, film, myScene.objectsList, myScene.LightSourceList);                //Task 5
-    //raytrace(cam, hemispherical, film, myScene.objectsList, myScene.LightSourceList);
     raytrace(cam, hemisphericalarea, film, myScene.objectsList, myScene.LightSourceList);
-    //raytrace(cam, purepath, film, myScene.objectsList, myScene.LightSourceList);
-    //raytrace(cam, nexteventestimation, film, myScene.objectsList, myScene.LightSourceList);
     auto stop = high_resolution_clock::now();
 
 
